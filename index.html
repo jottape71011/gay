@@ -15,8 +15,7 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            /* Tamanho de fonte maior para facilitar a leitura */
-            font-size: 20px; 
+            font-size: 20px; /* Tamanho de fonte maior para facilitar a leitura */
             line-height: 1.6;
             background-color: #f4f6f9;
             color: #1a1a1a; /* Alto contraste com o fundo */
@@ -44,6 +43,34 @@
             max-width: 800px;
             margin: 30px auto;
             padding: 0 20px;
+        }
+
+        /* Botão de Leitura em Voz Alta */
+        .area-acessibilidade {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-ouvir {
+            background-color: #28a745; /* Verde de alto contraste */
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.2s;
+        }
+
+        .btn-ouvir:hover, 
+        .btn-ouvir:focus {
+            background-color: #218838;
+            outline: 4px solid #80bdff; /* Destaque para navegação por teclado */
         }
 
         /* Títulos de Seção */
@@ -112,6 +139,12 @@
     </header>
 
     <main>
+
+        <div class="area-acessibilidade">
+            <button class="btn-ouvir" onclick="lerTexto()">
+                <span aria-hidden="true">🔊</span> Ouvir Dicas em Voz Alta
+            </button>
+        </div>
         
         <section aria-labelledby="dicas-titulo">
             <h2 id="dicas-titulo">Dicas Importantes de Segurança</h2>
@@ -151,6 +184,24 @@
     <footer>
         <p>Este site foi feito para te ajudar a navegar na internet sem medo.</p>
     </footer>
+
+    <script>
+        function lerTexto() {
+            // Cancela leituras anteriores se houver alguma em andamento
+            window.speechSynthesis.cancel();
+
+            // Pega todo o texto do conteúdo principal
+            const texto = document.querySelector('main').innerText;
+
+            // Cria a emissão de voz em português
+            const mensagem = new SpeechSynthesisUtterance(texto);
+            mensagem.lang = 'pt-BR';
+            mensagem.rate = 0.9; // Velocidade ligeiramente reduzida para facilitar o entendimento
+
+            // Inicia a leitura
+            window.speechSynthesis.speak(mensagem);
+        }
+    </script>
 
 </body>
 </html>
